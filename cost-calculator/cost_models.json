@@ -1,0 +1,163 @@
+{
+  "pricing": {
+    "aws": {
+      "name": "AWS",
+      "llm": {
+        "bedrock_claude_sonnet": {
+          "name": "Bedrock Claude 3.5 Sonnet",
+          "input_per_1m_tokens": 3.0,
+          "output_per_1m_tokens": 15.0
+        },
+        "bedrock_claude_haiku": {
+          "name": "Bedrock Claude 3 Haiku",
+          "input_per_1m_tokens": 0.25,
+          "output_per_1m_tokens": 1.25
+        }
+      },
+      "compute": {
+        "lambda": {
+          "name": "Lambda",
+          "per_1m_requests": 0.20,
+          "per_gb_second": 0.0000166667,
+          "free_tier_requests": 1000000,
+          "free_tier_gb_seconds": 400000
+        }
+      },
+      "storage": {
+        "dynamodb": {
+          "name": "DynamoDB",
+          "write_per_1m_units": 1.25,
+          "read_per_1m_units": 0.25,
+          "storage_per_gb_month": 0.25
+        }
+      },
+      "networking": {
+        "api_gateway": {
+          "name": "API Gateway",
+          "per_1m_requests": 1.00
+        },
+        "data_transfer_out_per_gb": 0.09
+      }
+    },
+    "gcp": {
+      "name": "GCP",
+      "llm": {
+        "vertex_claude_sonnet": {
+          "name": "Vertex AI Claude 3.5 Sonnet",
+          "input_per_1m_tokens": 3.0,
+          "output_per_1m_tokens": 15.0
+        },
+        "vertex_claude_haiku": {
+          "name": "Vertex AI Claude 3 Haiku",
+          "input_per_1m_tokens": 0.25,
+          "output_per_1m_tokens": 1.25
+        }
+      },
+      "compute": {
+        "cloud_run": {
+          "name": "Cloud Run",
+          "per_1m_requests": 0.40,
+          "cpu_per_second": 0.00002400,
+          "memory_per_gb_second": 0.00000250,
+          "free_tier_requests": 2000000
+        }
+      },
+      "storage": {
+        "firestore": {
+          "name": "Firestore",
+          "write_per_100k": 0.18,
+          "read_per_100k": 0.06,
+          "storage_per_gb_month": 0.18
+        }
+      },
+      "networking": {
+        "load_balancer": {
+          "name": "Load Balancer",
+          "per_1m_requests": 0.50
+        },
+        "data_transfer_out_per_gb": 0.12
+      }
+    },
+    "azure": {
+      "name": "Azure",
+      "llm": {
+        "openai_gpt4": {
+          "name": "Azure OpenAI GPT-4",
+          "input_per_1m_tokens": 30.0,
+          "output_per_1m_tokens": 60.0
+        },
+        "openai_gpt4_turbo": {
+          "name": "Azure OpenAI GPT-4 Turbo",
+          "input_per_1m_tokens": 10.0,
+          "output_per_1m_tokens": 30.0
+        },
+        "openai_gpt35": {
+          "name": "Azure OpenAI GPT-3.5 Turbo",
+          "input_per_1m_tokens": 0.5,
+          "output_per_1m_tokens": 1.5
+        }
+      },
+      "compute": {
+        "functions": {
+          "name": "Azure Functions",
+          "per_1m_executions": 0.20,
+          "per_gb_second": 0.000016,
+          "free_tier_executions": 1000000,
+          "free_tier_gb_seconds": 400000
+        }
+      },
+      "storage": {
+        "cosmos_db": {
+          "name": "Cosmos DB",
+          "per_100_ru_hour": 0.008,
+          "storage_per_gb_month": 0.25
+        }
+      },
+      "networking": {
+        "api_management": {
+          "name": "API Management",
+          "per_1m_requests": 1.00
+        },
+        "data_transfer_out_per_gb": 0.087
+      }
+    }
+  },
+  "scenarios": {
+    "itsm_agent": {
+      "name": "IT Support Agent",
+      "description": "Agent for incident triage and resolution",
+      "default_requests_per_month": 5000,
+      "avg_input_tokens": 150,
+      "avg_output_tokens": 400,
+      "avg_duration_seconds": 2.0,
+      "storage_gb": 5
+    },
+    "customer_service": {
+      "name": "Customer Service Agent",
+      "description": "Agent for customer inquiries and support",
+      "default_requests_per_month": 10000,
+      "avg_input_tokens": 200,
+      "avg_output_tokens": 500,
+      "avg_duration_seconds": 2.5,
+      "storage_gb": 10
+    },
+    "sales_assistant": {
+      "name": "Sales Assistant",
+      "description": "Agent for lead qualification and CRM updates",
+      "default_requests_per_month": 3000,
+      "avg_input_tokens": 250,
+      "avg_output_tokens": 600,
+      "avg_duration_seconds": 3.0,
+      "storage_gb": 3
+    },
+    "code_generation": {
+      "name": "Code Generation Agent",
+      "description": "Agent for generating and reviewing code",
+      "default_requests_per_month": 2000,
+      "avg_input_tokens": 500,
+      "avg_output_tokens": 1000,
+      "avg_duration_seconds": 4.0,
+      "storage_gb": 8
+    }
+  }
+}

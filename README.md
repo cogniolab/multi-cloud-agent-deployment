@@ -281,28 +281,59 @@ mlflow ui
 
 ---
 
+## 💰 Cost Calculator
+
+**New!** Interactive cost calculator to compare AWS, GCP, and Azure pricing for your specific workload.
+
+### Quick Cost Comparison
+
+| Scenario | AWS | GCP | Azure | Winner |
+|----------|-----|-----|-------|--------|
+| **Startup** (1K req/month) | $5 | $4 | $13 | 🏆 GCP |
+| **Growing** (10K req/month) | $137 | $142 | $346 | 🏆 AWS |
+| **Enterprise** (100K req/month) | $1,367 | $1,428 | $3,440 | 🏆 AWS |
+
+*Optimized pricing with model routing, caching, and enterprise discounts*
+
+### Use the Calculator
+
+```bash
+# Interactive mode
+cd cost-calculator
+python calculator.py
+
+# Quick scenario
+python calculator.py --scenario itsm
+
+# Custom values
+python calculator.py --requests 5000 --input-tokens 150 --output-tokens 400
+```
+
+**Features:**
+- ✅ Real pricing data from AWS, GCP, Azure
+- ✅ Predefined scenarios (ITSM, Customer Service, Sales, Code Gen)
+- ✅ Cost breakdown by component (LLM, compute, storage, networking)
+- ✅ Optimization recommendations
+- ✅ ROI calculator vs manual processes
+- ✅ Export to CSV for presentations
+
+**See full documentation**: [cost-calculator/README.md](./cost-calculator/README.md)
+
+---
+
 ## Cost Optimization
 
-### AWS
-- Use **Lambda** instead of EC2 for serverless cost savings
-- Enable **DynamoDB on-demand** for unpredictable workloads
-- Use **Bedrock pay-per-token** vs fine-tuned models
+### General Strategies
+- 🎯 **Model routing**: Use Haiku for simple tasks, Sonnet for complex (60% savings)
+- 💾 **Caching**: Cache common responses (30-50% reduction)
+- 📊 **Monitoring**: Track cost per request, optimize expensive queries
+- 🤝 **Enterprise agreements**: Negotiate 25-40% discounts at scale
 
-**Estimated**: $50-100/month for 10K requests/month
+### Cloud-Specific Tips
 
-### GCP
-- Use **Cloud Run** auto-scaling (scale-to-zero)
-- **Firestore** free tier covers small workloads
-- **Vertex AI** pay-per-prediction
-
-**Estimated**: $60-120/month for 10K requests/month
-
-### Azure
-- Use **Consumption Plan** for Functions (pay-per-execution)
-- **Cosmos DB serverless** for variable traffic
-- **Azure OpenAI** pay-per-token
-
-**Estimated**: $70-130/month for 10K requests/month
+**AWS**: Reserved Lambda capacity (-40%), DynamoDB on-demand
+**GCP**: Scale-to-zero with Cloud Run, sustained-use discounts (auto 30% off)
+**Azure**: Consumption plan, Cosmos DB serverless, reserved instances (-72%)
 
 ---
 
