@@ -418,3 +418,127 @@ MIT License - free to use in your own projects.
 Open an issue on GitHub for questions or issues.
 
 **Built with ❤️ for the AI engineering community**
+
+
+# Multi-Cloud Agent Deployment
+
+Production-grade deployment patterns for AI agents across AWS, GCP, and Azure with integrated MLOps infrastructure.
+
+## Features
+
+- **Multi-Cloud Support**: Unified deployment patterns for AWS EKS, GCP GKE, and Azure AKS
+- **Container-Native**: Docker containerization with optimized images for ML workloads
+- **Kubernetes-First**: Helm charts and YAML manifests for scalable deployments
+- **MLOps Integration**: MLflow tracking, model registry, and experiment management
+- **CI/CD Pipelines**: GitHub Actions, GitLab CI, and cloud-native alternatives
+- **Infrastructure as Code**: Terraform modules for consistent infrastructure provisioning
+- **Monitoring & Observability**: Prometheus, Grafana, and cloud-native logging
+
+## Quick Start
+
+### Prerequisites
+- Docker & Docker Compose
+- kubectl configured
+- Terraform >= 1.0
+- MLflow installed
+
+### Local Development
+
+```bash
+docker-compose -f docker-compose.yml up
+python -m mlflow ui --backend-store-uri sqlite:///mlflow.db
+```
+
+### Deploy to AWS EKS
+
+```bash
+cd terraform/aws
+terraform apply
+kubectl apply -f k8s/overlays/production/
+```
+
+### Deploy to GCP GKE
+
+```bash
+cd terraform/gcp
+terraform apply
+gcloud container clusters get-credentials production-cluster
+kubectl apply -f k8s/overlays/production/
+```
+
+### Deploy to Azure AKS
+
+```bash
+cd terraform/azure
+terraform apply
+az aks get-credentials --resource-group prod-rg --name prod-aks
+kubectl apply -f k8s/overlays/production/
+```
+
+## Repository Structure
+
+```
+├── docker/                    # Container definitions
+│   ├── agent/                # AI agent images
+│   └── inference/            # Inference server
+├── kubernetes/               # K8s manifests
+│   ├── base/                # Kustomize base
+│   ├── overlays/            # Environment overlays
+│   └── helm/                # Helm charts
+├── terraform/               # IaC modules
+│   ├── aws/
+│   ├── gcp/
+│   └── azure/
+├── mlops/                   # MLflow & tracking
+│   ├── experiments/
+│   └── models/
+├── ci-cd/                   # Pipeline definitions
+│   ├── github-actions/
+│   └── gitlab-ci/
+└── examples/                # Reference deployments
+```
+
+## Deployment Patterns
+
+### Stateless Agent Services
+```yaml
+replicas: 3
+strategy: RollingUpdate
+resources:
+  limits: {cpu: 2, memory: 4Gi}
+  requests: {cpu: 1, memory: 2Gi}
+```
+
+### Model Registry & Versioning
+Models versioned in MLflow with automatic promotion to production via CD pipelines.
+
+### Horizontal Scaling
+Kubernetes HPA configured for CPU/memory metrics and custom ML model inference metrics.
+
+## MLOps Workflow
+
+1. Train locally or on cloud compute
+2. Log experiments to MLflow
+3. Register models in model registry
+4. Automated promotion to staging via CI/CD
+5. Canary deployment to production
+6. Monitoring and rollback mechanisms
+
+## Best Practices Implemented
+
+- **Security**: RBAC, network policies, secrets management
+- **Cost Optimization**: Resource requests/limits, spot instances, autoscaling
+- **High Availability**: Multi-AZ deployments, pod disruption budgets
+- **Observability**: Centralized logging, distributed tracing, metrics collection
+- **GitOps**: All infrastructure as code with automated syncing
+
+## Contributing
+
+1. Follow production deployment checklist
+2. Include Helm values examples
+3. Add infrastructure tests with Terraform
+4. Update monitoring dashboards
+
+## License
+
+MIT
